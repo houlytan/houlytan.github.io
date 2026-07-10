@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Habeebullah Abdulkadir, Ph.D. — Research Engineer in controls, optimization, and applied AI at GE Vernova Advanced Research.">
+<meta property="og:title" content="Habeebullah Abdulkadir, Ph.D.">
+<meta property="og:description" content="Research Engineer — controls, optimization & applied AI at GE Vernova Advanced Research.">
+<meta property="og:type" content="website">
+<title>Habeebullah Abdulkadir, Ph.D.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --text: #1c2733;
+    --muted: #5c6670;
+    --faint: #8a939c;
+    --accent: #1a4b7a;
+    --accent-soft: #eaf1f8;
+    --link: #205e96;
+    --rule: #e7e4de;
+    --shadow: 0 1px 2px rgba(28, 39, 51, 0.04), 0 8px 24px rgba(28, 39, 51, 0.05);
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10151b;
+      --surface: #171e26;
+      --text: #e6eaee;
+      --muted: #9ba6b0;
+      --faint: #6f7a84;
+      --accent: #8ab8e4;
+      --accent-soft: #1b2836;
+      --link: #8ab8e4;
+      --rule: #263039;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 1rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- Navigation ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .nav-name:hover { text-decoration: none; color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 1.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    overflow-x: auto;
+  }
+  .nav-links a {
+    color: var(--muted);
+    white-space: nowrap;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-links a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 9.5rem 0 4.5rem; }
+  .hero .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+  .hero .lede {
+    margin-top: 1.4rem;
+    font-size: 1.1875rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 40rem;
+  }
+  .hero .lede strong { color: var(--text); font-weight: 600; }
+  .cta-row {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1.3rem;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--bg); box-shadow: var(--shadow); }
+  .btn-primary:hover { box-shadow: 0 4px 14px rgba(26, 75, 122, 0.3); }
+  .btn-ghost { border: 1px solid var(--rule); color: var(--text); background: var(--surface); }
+  .btn-ghost:hover { border-color: var(--faint); }
+  .hero .loc { font-size: 0.9rem; color: var(--faint); }
+
+  /* ---------- Focus cards ---------- */
+  .focus-grid {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 680px) { .focus-grid { grid-template-columns: 1fr; } }
+  .focus-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.3rem 1.3rem 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .focus-card h3 {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  .focus-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 3.5rem 0; }
+  section + section { border-top: 1px solid var(--rule); }
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.75rem;
+  }
+  .section-note { font-size: 0.9rem; color: var(--faint); margin: -1.25rem 0 1.75rem; }
+
+  #about p { color: var(--muted); font-size: 1.0625rem; }
+  #about p + p { margin-top: 1rem; }
+  #about strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { position: relative; padding-left: 1.75rem; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: var(--rule);
+  }
+  .titem { position: relative; padding-bottom: 2.25rem; }
+  .titem:last-child { padding-bottom: 0; }
+  .titem::before {
+    content: "";
+    position: absolute;
+    left: -1.75rem; top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2.5px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--rule);
+  }
+  .titem .dates {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .titem h3 { font-size: 1.125rem; font-weight: 650; margin-top: 0.15rem; }
+  .titem .org { font-size: 0.95rem; color: var(--muted); }
+  .titem ul {
+    margin-top: 0.6rem;
+    padding-left: 1.15rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .titem li { margin-bottom: 0.35rem; }
+  .titem li::marker { color: var(--faint); }
+
+  /* ---------- Education ---------- */
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+  }
+  .edu-item + .edu-item { border-top: 1px solid var(--rule); }
+  .edu-item h3 { font-size: 1.0625rem; font-weight: 650; }
+  .edu-item .detail { font-size: 0.9rem; color: var(--muted); }
+  .edu-item .year { font-size: 0.875rem; color: var(--faint); font-weight: 600; white-space: nowrap; }
+
+  /* ---------- Skills ---------- */
+  .skill-group { margin-bottom: 1.5rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group h3 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 0.7rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+  .chips li {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .chips li:hover { border-color: var(--accent); color: var(--text); }
+
+  /* ---------- Publications ---------- */
+  .pub-group { margin-bottom: 2.25rem; }
+  .pub-group:last-child { margin-bottom: 0; }
+  .pub-group h3 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 1rem;
+  }
+  .pub {
+    padding: 0.85rem 0;
+  }
+  .pub + .pub { border-top: 1px solid var(--rule); }
+  .pub .title { font-weight: 550; font-size: 0.975rem; line-height: 1.5; }
+  .pub .meta { margin-top: 0.15rem; font-size: 0.875rem; color: var(--muted); }
+  .pub .meta em { font-style: italic; }
+  .pub .badge {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    vertical-align: 1px;
+  }
+
+  /* ---------- Awards ---------- */
+  .awards { list-style: none; }
+  .awards li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    font-size: 0.975rem;
+    color: var(--muted);
+  }
+  .awards li + li { border-top: 1px solid var(--rule); }
+  .awards .year { font-weight: 600; font-size: 0.8125rem; color: var(--accent); white-space: nowrap; min-width: 4.5rem; }
+
+  /* ---------- Contact ---------- */
+  #contact p { color: var(--muted); max-width: 34rem; }
+  #contact .cta-row { margin-top: 1.5rem; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem 0 2.5rem;
+    font-size: 0.875rem;
+    color: var(--faint);
+  }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  @media print {
+    nav { display: none; }
+    .hero { padding-top: 1rem; }
+    body { font-size: 11pt; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Habeebullah Abdulkadir</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="hero wrap">
+    <p class="eyebrow">Research Engineer · GE Vernova Advanced Research</p>
+    <h1>Habeebullah Abdulkadir, Ph.D.</h1>
+    <p class="lede">
+      I work at the intersection of <strong>control theory</strong>,
+      <strong>optimization</strong>, and <strong>applied AI</strong> — from model
+      predictive control of renewable energy systems to LLM-powered multi-agent
+      systems for industry.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:habeebullah.abdulkadir@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="resume.pdf">Résumé (PDF)</a>
+      <span class="loc">Niskayuna, New York</span>
+    </div>
+
+    <div class="focus-grid">
+      <div class="focus-card reveal">
+        <h3>Controls &amp; Estimation</h3>
+        <p>Model predictive control, optimal control, and Kalman filtering for large, multi-agent dynamic systems.</p>
+      </div>
+      <div class="focus-card reveal">
+        <h3>Optimization &amp; Design</h3>
+        <p>Constrained optimization, control co-design, and evolutionary algorithms for engineering systems.</p>
+      </div>
+      <div class="focus-card reveal">
+        <h3>Applied AI &amp; LLMs</h3>
+        <p>Time-series forecasting, foundation model fine-tuning, and LLM-based multi-agent systems with RAG.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="wrap reveal">
+    <h2>About</h2>
+    <p>
+      I am a Research Engineer at <strong>GE Vernova Advanced Research</strong> in
+      Niskayuna, New York. My work spans model predictive control and state estimation
+      for large, multi-agent renewable energy systems; time-series forecasting and
+      foundation model fine-tuning for industrial applications; and LLM-based
+      multi-agent systems for automated document analysis and decision support —
+      work that has delivered millions of dollars in cost savings.
+    </p>
+    <p>
+      I hold a <strong>Ph.D. in Aerospace Engineering</strong> from Iowa State
+      University, where I developed constrained optimal control and control co-design
+      methods for arrays of wave energy converters, combining hydrodynamic modeling
+      with evolutionary design optimization. My earlier graduate research at the
+      Beijing Institute of Technology focused on orbit estimation of non-cooperative
+      spacecraft using adaptive Kalman filtering.
+    </p>
+  </section>
+
+  <section id="experience" class="wrap">
+    <h2 class="reveal">Experience</h2>
+    <div class="timeline">
+
+      <div class="titem reveal">
+        <p class="dates">Jan 2024 — Present</p>
+        <h3>Research Engineer, Controls &amp; Optimization</h3>
+        <p class="org">GE Vernova Advanced Research · Niskayuna, NY</p>
+        <ul>
+          <li>Advanced control and estimation methods for model predictive control of large, multi-agent renewable energy systems.</li>
+          <li>Model training for industrial applications, including time-series forecasting and foundation model fine-tuning.</li>
+          <li>AI solutions built on large language models — RAG, prompt engineering, and cloud platforms (OpenAI, Azure AI, AWS) — delivering millions in cost savings.</li>
+          <li>Multi-agent systems for automated extraction, analysis, and verification of contract documents, with global cross-functional teams.</li>
+        </ul>
+      </div>
+
+      <div class="titem reveal">
+        <p class="dates">Jan 2021 — Dec 2023</p>
+        <h3>Graduate Research &amp; Teaching Assistant</h3>
+        <p class="org">Iowa State University · Ames, IA</p>
+        <ul>
+          <li>Power-constrained optimal control methods for maximizing energy extraction from wave energy converter arrays.</li>
+          <li>Evolutionary algorithms for device design optimization; mooring system and nonlinearity modeling.</li>
+          <li>Collaborations with Maynooth University and Queen's University Belfast; mentored five undergraduate honors researchers.</li>
+        </ul>
+      </div>
+
+      <div class="titem reveal">
+        <p class="dates">2022 &amp; 2023</p>
+        <h3>Collaborative Researcher</h3>
+        <p class="org">National Renewable Energy Laboratory · Golden, CO</p>
+        <ul>
+          <li>Analytic method for computing hydrodynamic coefficients of wave energy converter arrays.</li>
+          <li>Genetic-algorithm-based heterogeneous array optimization; formulated the constrained, control-dependent design problem.</li>
+        </ul>
+      </div>
+
+      <div class="titem reveal">
+        <p class="dates">Sep 2019 — Dec 2020</p>
+        <h3>Lecturer II, Aerospace Engineering</h3>
+        <p class="org">Afe Babalola University · Ado-Ekiti, Nigeria</p>
+        <ul>
+          <li>Taught orbital mechanics, aerodynamics, and flight principles; supervised undergraduate research projects.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education" class="wrap reveal">
+    <h2>Education</h2>
+    <div class="edu-item">
+      <div>
+        <h3>Ph.D., Aerospace Engineering</h3>
+        <p class="detail">Iowa State University — dynamics, control &amp; optimization of wave energy converter arrays</p>
+      </div>
+      <span class="year">2023</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>M.S., Aerospace Engineering</h3>
+        <p class="detail">Beijing Institute of Technology — orbit estimation of non-cooperative spacecraft</p>
+      </div>
+      <span class="year">2019</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>B.S., Aerospace Engineering</h3>
+        <p class="detail">Kwara State University — UAV dynamics and control</p>
+      </div>
+      <span class="year">2016</span>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap reveal">
+    <h2>Skills</h2>
+    <div class="skill-group">
+      <h3>Methods</h3>
+      <ul class="chips">
+        <li>Optimal Control</li>
+        <li>Model Predictive Control</li>
+        <li>Kalman Filtering &amp; Estimation</li>
+        <li>Dynamic Modeling</li>
+        <li>Constrained Optimization</li>
+        <li>Evolutionary Algorithms</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>AI &amp; Machine Learning</h3>
+      <ul class="chips">
+        <li>Time-Series Forecasting</li>
+        <li>Foundation Model Fine-Tuning</li>
+        <li>LLMs &amp; Prompt Engineering</li>
+        <li>RAG</li>
+        <li>Multi-Agent Systems</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Tools &amp; Platforms</h3>
+      <ul class="chips">
+        <li>MATLAB / Simulink</li>
+        <li>Python</li>
+        <li>OpenAI · Azure AI · AWS</li>
+        <li>ANSYS</li>
+        <li>SolidWorks</li>
+        <li>LaTeX</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="publications" class="wrap">
+    <h2 class="reveal">Publications</h2>
+    <p class="section-note reveal">Selected work — 12 publications across journals and conference proceedings.</p>
+
+    <div class="pub-group reveal">
+      <h3>Journal Articles</h3>
+      <div class="pub">
+        <p class="title">Control co-design optimization of nonlinear wave energy converters</p>
+        <p class="meta">H. Abdulkadir, O. Abdelkhalik — <em>Ocean Engineering</em> 304, 2024</p>
+      </div>
+      <div class="pub">
+        <p class="title">Optimal constrained control of arrays of wave energy converters</p>
+        <p class="meta">H. Abdulkadir, O. Abdelkhalik — <em>Journal of Marine Science and Engineering</em> 12(1), 2024</p>
+      </div>
+      <div class="pub">
+        <p class="title">Optimization of heterogeneous arrays of wave energy converters</p>
+        <p class="meta">H. Abdulkadir, O. Abdelkhalik — <em>Ocean Engineering</em> 272, 2023</p>
+      </div>
+      <div class="pub">
+        <p class="title">Advancements in the design and automation of biomimetic ornithopters: An investigation into flapping-wing flight control</p>
+        <p class="meta">A. Adetunla, B. Adaramola, H. Abdulkadir — <em>Journal of Intelligent Systems and Control</em>, 2023</p>
+      </div>
+    </div>
+
+    <div class="pub-group reveal">
+      <h3>Conference Proceedings</h3>
+      <div class="pub">
+        <p class="title">Heterogeneous versus homogeneous arrays of wave energy converters</p>
+        <p class="meta">Pan-American Marine Energy Conference · Barranquilla, Colombia, 2024</p>
+      </div>
+      <div class="pub">
+        <p class="title">Heterogeneous WEC array optimization using the Hidden Genes Genetic Algorithm</p>
+        <p class="meta">15th European Wave and Tidal Energy Conference · Bilbao, Spain, 2023</p>
+      </div>
+      <div class="pub">
+        <p class="title">Power constrained optimal control of wave energy converters</p>
+        <p class="meta">14th IFAC CAMS Conference · Kongens Lyngby, Denmark, 2022</p>
+      </div>
+      <div class="pub">
+        <p class="title">Optimal constrained control of wave energy converter arrays<span class="badge">Invited paper</span></p>
+        <p class="meta">American Control Conference · Atlanta, GA, 2022</p>
+      </div>
+      <div class="pub">
+        <p class="title">Optimal control of wave energy converters</p>
+        <p class="meta">IEEE/MTS Global OCEANS Conference · San Diego, CA, 2021</p>
+      </div>
+    </div>
+
+    <div class="pub-group reveal">
+      <h3>Thesis</h3>
+      <div class="pub">
+        <p class="title">Orbit estimation of non-cooperative maneuvering spacecraft using adaptive fading memory EKF</p>
+        <p class="meta">M.S. Thesis · Beijing Institute of Technology, 2019</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards" class="wrap reveal">
+    <h2>Awards &amp; Honors</h2>
+    <ul class="awards">
+      <li><span class="year">2022 · 23</span> National Science Foundation (NSF) Graduate Internship Award</li>
+      <li><span class="year">2017</span> Chinese Government Merit Scholarship</li>
+      <li><span class="year">2016</span> Best Graduating Aerospace Engineering Student, Kwara State University</li>
+      <li><span class="year">2016</span> First Place, University of Ilorin Engineering Project Exhibition</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="wrap reveal">
+    <h2>Contact</h2>
+    <p>
+      I'm always glad to hear about interesting problems in controls, optimization,
+      and applied AI — whether it's research collaboration, speaking, or reviewing.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:habeebullah.abdulkadir@gmail.com">habeebullah.abdulkadir@gmail.com</a>
+      <a class="btn btn-ghost" href="resume.pdf">Download résumé</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Habeebullah Abdulkadir</span>
+    <span>Niskayuna, New York</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // Scrollspy: highlight the nav link of the section in view
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const sections = navLinks
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a =>
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+</script>
+
+</body>
+</html>
